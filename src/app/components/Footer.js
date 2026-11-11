@@ -17,7 +17,7 @@ export default function Footer() {
           <h4 className="text-[#C9A27A] uppercase text-sm tracking-widest mb-3">
             Contact
           </h4>
-          <p className="text-sm text-[#EADBC6]">Phone: (647) 833-3003</p>
+          <p className="text-sm text-[#EADBC6]">Phone: +1 (416) 454-5125</p>
           <p className="text-sm text-[#EADBC6]">Email: info@YourLimo.ca</p>
         </div>
 

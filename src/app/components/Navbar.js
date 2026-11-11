@@ -61,10 +61,10 @@ export default function Navbar() {
         {/* Desktop CTAs */}
         <div className="hidden md:flex items-center gap-4">
           <a
-            href="tel:+16478333003"
+            href="tel:+14164545125"
             className="text-sm text-[#F5EBDD] hover:text-[#C9A27A] transition-colors duration-300"
           >
-            (647) 833-3003
+            +1 (416) 454-5125
           </a>
          <button
             onClick={() => setModalOpen(true)}
@@ -97,10 +97,10 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href="tel:+16478333003"
+            href="tel:+14164545125"
             className="text-sm text-[#F5EBDD] hover:text-[#C9A27A]"
           >
-            (647) 833-3003
+            +1 (416) 454-5125
           </a>
           <button
             onClick={() => {

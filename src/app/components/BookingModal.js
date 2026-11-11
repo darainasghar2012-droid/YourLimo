@@ -174,7 +174,7 @@ export default function BookingModal({ onClose }) {
               We'll be in touch shortly with your custom quote.
             </p>
             <a
-              href="https://wa.me/16478333003?text=Hi!%20I%20just%20submitted%20a%20booking%20request%20on%20the%20website."
+              href="https://wa.me/14164545125?text=Hi!%20I%20just%20submitted%20a%20booking%20request%20on%20the%20website."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-[#25D366] text-white px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:opacity-90 transition-all duration-300 mb-3"

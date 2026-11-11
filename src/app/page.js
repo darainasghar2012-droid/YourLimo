@@ -56,10 +56,10 @@ export default function Home() {
             </FadeIn>
 
             <a
-              href="tel:+16478333003"
+              href="tel:+14164545125"
               className="md:hidden inline-block border border-gold text-gold px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold hover:text-black transition-all duration-300"
             >
-              Call (647) 833-3003
+              Call +1 (416) 454-5125
             </a>
           </div>
 

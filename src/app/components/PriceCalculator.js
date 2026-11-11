@@ -36,7 +36,7 @@ export default function PriceCalculator() {
 
   function handleWhatsApp(e) {
     e.preventDefault();
-    window.open(`https://wa.me/16478333003?text=${buildMessage()}`, "_blank");
+    window.open(`https://wa.me/14164545125?text=${buildMessage()}`, "_blank");
   }
 
   function handleEmail(e) {

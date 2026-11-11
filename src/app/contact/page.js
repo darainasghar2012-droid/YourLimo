@@ -64,8 +64,8 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">Phone</p>
-                <a href="tel:+16478333003" className="text-white hover:text-gold transition-colors">
-                  (647) 833-3003
+                <a href="tel:+14164545125" className="text-white hover:text-gold transition-colors">
+                  +1 (416) 454-5125
                 </a>
               </div>
             </div>
@@ -93,7 +93,7 @@ export default function Contact() {
             </div>
 
             <a
-              href="https://wa.me/16478333003?text=Hi!%20I'd%20like%20to%20book%20a%20ride%20with%20YourLimo."
+              href="https://wa.me/14164545125?text=Hi!%20I'd%20like%20to%20book%20a%20ride%20with%20YourLimo."
               target="_blank"
               rel="noopener noreferrer"
               className="text-center bg-[#25D366] text-white px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:opacity-90 transition-all duration-300"
@@ -101,7 +101,7 @@ export default function Contact() {
               Book via WhatsApp
             </a>
             <a
-              href="tel:+16478333003"
+              href="tel:+14164545125"
               className="text-center border border-gold text-gold px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold hover:text-black transition-all duration-300"
             >
               Call Now
