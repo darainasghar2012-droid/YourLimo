@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import MobileTabBar from "./components/MobileTabBar";
+import BrandIntro from "./components/BrandIntro";
 
 const siteUrl = "https://yourlimo.ca";
 const localBusinessSchema = {
@@ -51,6 +52,12 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -63,6 +70,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
+        <BrandIntro />
         <Navbar />
         {children}
         <Footer />

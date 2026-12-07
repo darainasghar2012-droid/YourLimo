@@ -21,7 +21,7 @@ export default function MovingLimo() {
     <div
       ref={sectionRef}
       aria-hidden="true"
-      className="relative w-full h-32 md:h-48 luxury-panel overflow-hidden border-y border-border"
+      className="moving-limo-section relative h-32 md:h-48 luxury-panel overflow-hidden border-y border-border"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-gold/5 to-transparent" />
       <div className={`limo-track${isVisible ? " is-visible" : ""}`}>
@@ -48,17 +48,17 @@ export default function MovingLimo() {
           position: absolute;
           top: 50%;
           left: 0;
-          transform: translate3d(-200px, -50%, 0);
+          transform: translate3d(-100%, -50%, 0);
           will-change: transform;
         }
         .limo-track.is-visible {
           animation: driveAcross 12s linear infinite;
         }
         @keyframes driveAcross {
-          0% { transform: translate3d(-200px, -50%, 0); opacity: 0; }
+          0% { transform: translate3d(-100%, -50%, 0); opacity: 0; }
           5% { opacity: 1; }
           95% { opacity: 1; }
-          100% { transform: translate3d(calc(100vw + 200px), -50%, 0); opacity: 0; }
+          100% { transform: translate3d(100vw, -50%, 0); opacity: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
           .limo-track {

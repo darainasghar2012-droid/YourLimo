@@ -2,7 +2,6 @@ import Image from "next/image";
 import HomeBookingWidget from "./components/HomeBookingWidget";
 import ServiceAreaOverview from "./components/ServiceAreaOverview";
 import Testimonials from "./components/Testimonials";
-import BrandIntro from "./components/BrandIntro";
 
 export const metadata = {
   title: "Niagara Falls Limousine Service & Private Chauffeur",
@@ -14,7 +13,6 @@ export const metadata = {
 export default function Home() {
   return (
     <main className="flex-1">
-      <BrandIntro />
       <section className="home-booking-hero relative min-h-[100svh] md:min-h-[calc(100svh-4rem)] flex items-center justify-center px-4 pt-16 pb-20 md:pt-24 md:pb-12 overflow-hidden">
         <Image
           src="https://media.base44.com/images/public/69d46fab088f7d4b08dcce00/9a62969fe_generated_image.png"

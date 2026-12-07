@@ -7,15 +7,13 @@ export default function BrandIntro() {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     const storageKey = "niagara-black-limo-intro-shown";
     if (window.sessionStorage.getItem(storageKey)) return;
     window.sessionStorage.setItem(storageKey, "true");
 
     const showFrame = window.requestAnimationFrame(() => setVisible(true));
-    const leaveTimer = window.setTimeout(() => setLeaving(true), 1050);
-    const removeTimer = window.setTimeout(() => setVisible(false), 1550);
+    const leaveTimer = window.setTimeout(() => setLeaving(true), 1800);
+    const removeTimer = window.setTimeout(() => setVisible(false), 2400);
 
     return () => {
       window.cancelAnimationFrame(showFrame);
