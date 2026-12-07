@@ -47,8 +47,8 @@
   --color-gray-600: var(--gold);
   --color-gray-700: var(--warm-taupe);
   --color-gray-800: var(--card);
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Cormorant Garamond', serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
 }
 
 
@@ -59,7 +59,7 @@ html {
 body {
   background: linear-gradient(180deg, var(--soft-black) 0%, var(--background) 100%);
   color: var(--foreground);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
 }
@@ -83,7 +83,7 @@ option {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
