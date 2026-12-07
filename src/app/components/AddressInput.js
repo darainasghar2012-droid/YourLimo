@@ -84,7 +84,7 @@ export default function AddressInput({ id, placeholder, value, onChange, require
         onChange={(e) => onChange(e.target.value)}
         onFocus={loadSuggestions}
         required={required}
-        className="mt-1 bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none w-full"
+        className="mt-1 box-border block w-full min-w-0 max-w-full bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"
       />
       {suggestionError && (
         <span className="block mt-1 text-xs text-gray-300" role="status">

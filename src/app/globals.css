@@ -124,6 +124,18 @@ h1, h2, h3, h4 {
     padding: 0.75rem;
   }
 
+    .home-booking-form > div,
+    .home-booking-form label {
+      min-width: 0;
+    }
+
+    .home-booking-form input {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
   .home-booking-form > p:first-child {
     font-size: 0.625rem;
     line-height: 1rem;

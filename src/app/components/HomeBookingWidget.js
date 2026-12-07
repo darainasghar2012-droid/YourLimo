@@ -43,8 +43,8 @@ export default function HomeBookingWidget() {
           Enter your route and pickup time to choose a vehicle.
         </p>
 
-        <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-4">
-          <label className="col-span-2 sm:col-span-1 block text-xs sm:text-sm text-gray-300">
+        <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-3 sm:gap-4">
+          <label className="col-span-2 sm:col-span-1 block min-w-0 text-xs sm:text-sm text-gray-300">
             Pickup location
             <AddressInput
               id="home-pickup"
@@ -54,7 +54,7 @@ export default function HomeBookingWidget() {
               required
             />
           </label>
-          <label className="col-span-2 sm:col-span-1 block text-xs sm:text-sm text-gray-300">
+          <label className="col-span-2 sm:col-span-1 block min-w-0 text-xs sm:text-sm text-gray-300">
             Destination
             <AddressInput
               id="home-dropoff"
