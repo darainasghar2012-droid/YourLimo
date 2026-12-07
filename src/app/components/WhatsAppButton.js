@@ -1,10 +1,10 @@
 export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/14164545125?text=Hi!%20I'd%20like%20to%20book%20a%20ride%20with%20YourLimo."
+      href="https://wa.me/14164545125?text=Hi!%20I'd%20like%20to%20book%20a%20ride%20with%20Niagara%20Black%20Limo."
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contact YourLimo on WhatsApp"
+      aria-label="Contact Niagara Black Limo on WhatsApp"
       className="hidden lg:flex fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gold items-center justify-center shadow-lg hover:-translate-y-1 transition-transform duration-300"
     >
       <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--soft-black)">

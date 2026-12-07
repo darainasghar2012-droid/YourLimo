@@ -20,13 +20,13 @@ const TIP_RATE = 0.10;
 const HST_RATE = 0.13;
 const MIN_HOURS = 3;
 
-export default function BookingModal({ onClose }) {
+export default function BookingModal({ onClose, initialDetails = null }) {
   const [step, setStep] = useState(1);
   const [vehicle, setVehicle] = useState(null);
-  const [pickup, setPickup] = useState("");
-  const [dropoff, setDropoff] = useState("");
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
+  const [pickup, setPickup] = useState(initialDetails?.pickup || "");
+  const [dropoff, setDropoff] = useState(initialDetails?.dropoff || "");
+  const [date, setDate] = useState(initialDetails?.date || "");
+  const [time, setTime] = useState(initialDetails?.time || "");
   const [passengers, setPassengers] = useState(1);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -36,6 +36,7 @@ export default function BookingModal({ onClose }) {
   const [done, setDone] = useState(false);
   const [distanceKm, setDistanceKm] = useState(null);
   const [calculatingDistance, setCalculatingDistance] = useState(false);
+  const [distanceError, setDistanceError] = useState(false);
 
   function calculateDistance() {
     if (!pickup || !dropoff) return;
@@ -56,9 +57,15 @@ export default function BookingModal({ onClose }) {
             setDistanceKm(meters / 1000);
           } else {
             setDistanceKm(null);
+            setDistanceError(true);
           }
         }
       );
+    }).catch((error) => {
+      console.error("Route distance could not be calculated:", error);
+      setCalculatingDistance(false);
+      setDistanceKm(null);
+      setDistanceError(true);
     });
   }
 
@@ -93,6 +100,7 @@ export default function BookingModal({ onClose }) {
         "template_w1x456m",
         {
           name,
+          to_email: "Info@NiagaraBlackLimo.com",
           phone,
           email,
           pickup,
@@ -215,7 +223,7 @@ export default function BookingModal({ onClose }) {
                   </p>
                   <p
                     className={`text-xs ${
-                      vehicle?.name === v.name ? "text-card" : "text-gray-500"
+                      vehicle?.name === v.name ? "text-foreground" : "text-gray-500"
                     }`}
                   >
                     {v.passengers} passengers
@@ -233,36 +241,47 @@ export default function BookingModal({ onClose }) {
           </div>
         ) : step === 2 ? (
           <div>
-            <h3 className="text-2xl mb-6 text-center">Trip Details</h3>
-            <div className="flex flex-col gap-4 mb-6">
-              <AddressInput
-                placeholder="Pickup Location"
-                value={pickup}
-                onChange={setPickup}
-                required
-              />
-              <AddressInput
-                placeholder="Dropoff Location"
-                value={dropoff}
-                onChange={setDropoff}
-                required
-              />
-              <div className="grid grid-cols-2 gap-4">
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  required
-                  className="bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"
-                />
-                <input
-                  type="time"
-                  value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  required
-                  className="bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"
-                />
+          <h3 className="text-2xl mb-6 text-center">Trip Details</h3>
+          <div className="flex flex-col gap-4 mb-6">
+            {initialDetails ? (
+              <div className="luxury-panel border rounded-lg p-4 text-sm text-gray-200">
+                <p><span className="text-gold">Pickup:</span> {pickup}</p>
+                <p><span className="text-gold">Destination:</span> {dropoff}</p>
+                <p><span className="text-gold">Date and time:</span> {date} at {time}</p>
+                <p className="text-gray-300 mt-2">Your route and pickup time are saved. Add the remaining trip details below.</p>
               </div>
+            ) : (
+              <>
+                <AddressInput
+                  placeholder="Pickup Location"
+                  value={pickup}
+                  onChange={setPickup}
+                  required
+                />
+                <AddressInput
+                  placeholder="Dropoff Location"
+                  value={dropoff}
+                  onChange={setDropoff}
+                  required
+                />
+                <div className="grid grid-cols-2 gap-4">
+                  <input
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    required
+                    className="bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"
+                  />
+                  <input
+                    type="time"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    required
+                    className="bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"
+                  />
+                </div>
+              </>
+            )}
              <input
                 type="number"
                 min="1"
@@ -343,6 +362,11 @@ export default function BookingModal({ onClose }) {
                 {distanceKm && (
                   <p className="text-xs text-gray-500 mt-2">
                     Estimated distance: {distanceKm.toFixed(1)} km
+                  </p>
+                )}
+                {distanceError && (
+                  <p className="text-xs text-gray-300 mt-2" role="status">
+                    We couldn&apos;t estimate the route distance. The displayed estimate uses the minimum trip time.
                   </p>
                 )}
                 <div className="border-t border-border mt-3 pt-3 space-y-1.5">

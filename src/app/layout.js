@@ -22,11 +22,11 @@ const inter = Inter({
 const siteUrl = "https://yourlimo.ca";
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "YourLimo",
+  "@type": "LimousineService",
+  name: "Niagara Black Limo",
   url: siteUrl,
   telephone: "+1-416-454-5125",
-  email: "info@YourLimo.ca",
+  email: "Info@NiagaraBlackLimo.com",
   description:
     "Luxury chauffeur transportation serving Niagara Falls and selected destinations across Ontario.",
   areaServed: [
@@ -41,8 +41,8 @@ const localBusinessSchema = {
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Niagara Falls Limousine Service | YourLimo",
-    template: "%s | YourLimo",
+    default: "Niagara Falls Limousine Service | Niagara Black Limo",
+    template: "%s | Niagara Black Limo",
   },
   description:
     "Book a Niagara Falls limousine service for airport transfers, corporate travel, weddings, and private chauffeur transportation across Niagara and Ontario.",
@@ -53,14 +53,14 @@ export const metadata = {
     type: "website",
     locale: "en_CA",
     url: siteUrl,
-    siteName: "YourLimo",
-    title: "Niagara Falls Limousine Service | YourLimo",
+    siteName: "Niagara Black Limo",
+    title: "Niagara Falls Limousine Service | Niagara Black Limo",
     description:
       "Private chauffeur transportation for Niagara Falls, airport transfers, business travel, and special occasions.",
   },
   twitter: {
     card: "summary",
-    title: "Niagara Falls Limousine Service | YourLimo",
+    title: "Niagara Falls Limousine Service | Niagara Black Limo",
     description:
       "Private chauffeur transportation for Niagara Falls, airport transfers, business travel, and special occasions.",
   },

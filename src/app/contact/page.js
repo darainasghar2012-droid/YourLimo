@@ -15,6 +15,7 @@ export default function Contact() {
     const formData = new FormData(e.target);
     const templateParams = {
       name: formData.get("name"),
+      to_email: "Info@NiagaraBlackLimo.com",
       phone: formData.get("phone"),
       email: formData.get("email"),
       pickup: formData.get("pickup"),
@@ -74,8 +75,8 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">Email</p>
-                <a href="mailto:info@YourLimo.ca" className="text-white hover:text-gold transition-colors">
-                  info@YourLimo.ca
+                <a href="mailto:Info@NiagaraBlackLimo.com" className="text-white hover:text-gold transition-colors">
+                  Info@NiagaraBlackLimo.com
                 </a>
               </div>
             </div>
@@ -91,7 +92,7 @@ export default function Contact() {
             </div>
 
             <a
-              href="https://wa.me/14164545125?text=Hi!%20I'd%20like%20to%20book%20a%20ride%20with%20YourLimo."
+              href="https://wa.me/14164545125?text=Hi!%20I'd%20like%20to%20book%20a%20ride%20with%20Niagara%20Black%20Limo."
               target="_blank"
               rel="noopener noreferrer"
               className="text-center bg-gold text-black px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold-light transition-colors"
@@ -183,7 +184,7 @@ export default function Contact() {
                   className="bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"
                 ></textarea>
                 {error && (
-                  <p className="text-warm-taupe text-sm border-l-2 border-gold pl-3" role="alert">
+                  <p className="text-gray-300 text-sm border-l-2 border-gold pl-3" role="alert">
                     Something went wrong sending your request. Please try calling or WhatsApp instead.
                   </p>
                 )}

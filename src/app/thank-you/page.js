@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Booking Confirmation",
-  description: "Your booking request status from YourLimo.",
+  description: "Your booking request status from Niagara Black Limo.",
   alternates: { canonical: "/thank-you" },
   robots: {
     index: false,

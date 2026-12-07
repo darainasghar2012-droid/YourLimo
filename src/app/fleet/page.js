@@ -1,9 +1,10 @@
 import FleetShowcase from "../components/FleetShowcase";
+import MovingLimo from "../components/MovingLimo";
 
 export const metadata = {
   title: "Luxury SUV Transportation & Chauffeur Fleet",
   description:
-    "Explore YourLimo's luxury SUV transportation options, including Cadillac Escalade chauffeur service, premium SUVs, and executive sedans.",
+    "Explore Niagara Black Limo's luxury SUV transportation options, including Cadillac Escalade chauffeur service, premium SUVs, and executive sedans.",
   alternates: { canonical: "/fleet" },
 };
 
@@ -19,6 +20,9 @@ export default function Fleet() {
       </div>
 
       <FleetShowcase />
+      <div className="mt-16">
+        <MovingLimo />
+      </div>
     </main>
   );
 }

@@ -43,7 +43,7 @@
   --color-gray-200: var(--foreground);
   --color-gray-300: var(--foreground);
   --color-gray-400: var(--foreground);
-  --color-gray-500: var(--warm-taupe);
+  --color-gray-500: var(--foreground);
   --color-gray-600: var(--gold);
   --color-gray-700: var(--warm-taupe);
   --color-gray-800: var(--card);
@@ -107,6 +107,10 @@ h1, h2, h3, h4 {
   background: linear-gradient(180deg, #090909 0%, #171515 100%);
   color: var(--foreground);
   border-color: color-mix(in srgb, var(--warm-taupe) 58%, transparent);
+}
+
+.service-area-map {
+  filter: invert(0.9) hue-rotate(180deg) brightness(0.82) contrast(0.9) saturate(0.7);
 }
 
 ::selection {

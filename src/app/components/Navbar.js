@@ -31,6 +31,7 @@ export default function Navbar() {
   const links = [
     { name: "Services", href: "/services" },
     { name: "Fleet", href: "/fleet" },
+    { name: "Service Areas", href: "/service-areas" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
@@ -44,14 +45,14 @@ export default function Navbar() {
       }`}
     >
       <nav className="flex items-center justify-between px-6 py-2 max-w-7xl mx-auto text-brand-cream">
-        <Link href="/" aria-label="YourLimo home" className="flex items-center">
+        <Link href="/" aria-label="Niagara Black Limo home" className="flex items-center">
           <Image
-            src="/your-limo-logo.png"
-            alt="YourLimo"
-            width={220}
-            height={128}
+            src="/niagara-black-limo-logo.png"
+            alt="Niagara Black Limo"
+            width={320}
+            height={80}
             priority
-            className="h-12 w-24 object-contain sm:h-24 sm:w-44"
+            className="h-10 w-40 object-contain sm:h-12 sm:w-48"
           />
         </Link>
 

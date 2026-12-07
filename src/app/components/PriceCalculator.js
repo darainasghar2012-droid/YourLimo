@@ -21,7 +21,7 @@ export default function PriceCalculator() {
   const [vehicle, setVehicle] = useState(vehicles[0]);
 
   function buildMessage() {
-    let msg = `Hi! I'd like a quote for a ride with YourLimo.%0A%0A`;
+    let msg = `Hi! I'd like a quote for a ride with Niagara Black Limo.%0A%0A`;
     msg += `Vehicle: ${vehicle}%0A`;
     msg += `Passengers: ${passengers}%0A`;
     if (mode === "distance") {
@@ -41,8 +41,8 @@ export default function PriceCalculator() {
 
   function handleEmail(e) {
     e.preventDefault();
-    const subject = "Quote Request - YourLimo";
-    window.location.href = `mailto:info@YourLimo.ca?subject=${encodeURIComponent(
+    const subject = "Quote Request - Niagara Black Limo";
+    window.location.href = `mailto:Info@NiagaraBlackLimo.com?subject=${encodeURIComponent(
       subject
     )}&body=${buildMessage().replace(/%0A/g, "\n")}`;
   }

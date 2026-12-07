@@ -36,7 +36,7 @@ const services = [
 export const metadata = {
   title: "Airport, Corporate & Wedding Chauffeur Services",
   description:
-    "Explore YourLimo's airport limousine service, private airport transfers, corporate transportation, wedding transportation, and chauffeur services.",
+    "Explore Niagara Black Limo's airport limousine service, private airport transfers, corporate transportation, wedding transportation, and chauffeur services.",
   alternates: { canonical: "/services" },
 };
 
