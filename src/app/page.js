@@ -13,7 +13,7 @@ export const metadata = {
 export default function Home() {
   return (
     <main className="flex-1">
-      <section className="relative min-h-[calc(100svh-4rem)] flex items-center justify-center px-4 pt-24 pb-12 overflow-hidden">
+      <section className="home-booking-hero relative min-h-[100svh] md:min-h-[calc(100svh-4rem)] flex items-center justify-center px-4 pt-16 pb-20 md:pt-24 md:pb-12 overflow-hidden">
         <Image
           src="https://media.base44.com/images/public/69d46fab088f7d4b08dcce00/9a62969fe_generated_image.png"
           alt="Luxury chauffeur vehicle in Niagara Falls"

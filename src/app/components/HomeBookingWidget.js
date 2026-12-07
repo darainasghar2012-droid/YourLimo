@@ -34,17 +34,17 @@ export default function HomeBookingWidget() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="luxury-form w-full border rounded-2xl p-5 md:p-8 text-left shadow-2xl">
-        <p className="text-gold uppercase tracking-[0.2em] text-xs mb-2">
+      <form onSubmit={handleSubmit} className="home-booking-form luxury-form w-full border rounded-2xl p-4 sm:p-5 md:p-8 text-left shadow-2xl">
+        <p className="text-gold uppercase tracking-[0.2em] text-[10px] sm:text-xs mb-1">
           Niagara Falls Limousine Service
         </p>
-        <h1 className="text-3xl md:text-4xl mb-2">Book your ride</h1>
-        <p className="text-gray-300 text-sm mb-6">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl mb-1">Book your ride</h1>
+        <p className="text-gray-300 text-xs sm:text-sm mb-4">
           Enter your route and pickup time to choose a vehicle.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <label className="block text-sm text-gray-300">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-4">
+          <label className="col-span-2 sm:col-span-1 block text-xs sm:text-sm text-gray-300">
             Pickup location
             <AddressInput
               id="home-pickup"
@@ -54,7 +54,7 @@ export default function HomeBookingWidget() {
               required
             />
           </label>
-          <label className="block text-sm text-gray-300">
+          <label className="col-span-2 sm:col-span-1 block text-xs sm:text-sm text-gray-300">
             Destination
             <AddressInput
               id="home-dropoff"
@@ -74,7 +74,7 @@ export default function HomeBookingWidget() {
                 updateTrip("date", event.target.value);
               }}
               required
-              className="mt-1 w-full bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"
+              className="mt-1 w-full min-w-0 bg-card border border-border rounded-md px-2.5 sm:px-4 py-2.5 focus:border-gold outline-none"
             />
           </label>
           <label className="block text-sm text-gray-300">
@@ -84,19 +84,19 @@ export default function HomeBookingWidget() {
               value={trip.time}
               onChange={(event) => updateTrip("time", event.target.value)}
               required
-              className="mt-1 w-full bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"
+              className="mt-1 w-full min-w-0 bg-card border border-border rounded-md px-2.5 sm:px-4 py-2.5 focus:border-gold outline-none"
             />
           </label>
         </div>
 
         {formError && (
-          <p className="mt-4 text-gray-300 text-sm" role="alert">
+          <p className="col-span-2 mt-1 text-gray-300 text-xs sm:text-sm" role="alert">
             {formError}
           </p>
         )}
         <button
           type="submit"
-          className="mt-6 w-full border border-gold bg-gold text-black px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold-light transition-colors"
+          className="col-span-2 mt-1 w-full border border-gold bg-gold text-black px-4 py-2.5 rounded-full uppercase tracking-widest text-xs sm:text-sm hover:bg-gold-light transition-colors"
         >
           Continue to vehicle selection
         </button>
