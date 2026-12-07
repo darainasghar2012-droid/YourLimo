@@ -48,7 +48,7 @@ export default function PriceCalculator() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto border border-border rounded-xl p-8 bg-black text-left">
+    <div className="luxury-form max-w-3xl mx-auto border rounded-xl p-8 text-left">
       {/* Mode toggle */}
       <div className="flex gap-2 mb-6 bg-card rounded-full p-1 w-fit mx-auto">
         <button
@@ -147,7 +147,7 @@ export default function PriceCalculator() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
           <button
             onClick={handleWhatsApp}
-            className="text-center bg-[#25D366] text-white px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:opacity-90 transition-all duration-300"
+            className="text-center bg-gold text-black px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold-light transition-colors"
           >
             Get Quote via WhatsApp
           </button>

@@ -21,7 +21,12 @@ export function loadGoogleMapsScript() {
 
 export default function AddressInput({ placeholder, value, onChange, required }) {
   const inputRef = useRef(null);
+  const onChangeRef = useRef(onChange);
   const [scriptLoaded, setScriptLoaded] = useState(false);
+
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
 
   useEffect(() => {
     loadGoogleMapsScript().then(() => setScriptLoaded(true));
@@ -35,29 +40,14 @@ export default function AddressInput({ placeholder, value, onChange, required })
       fields: ["formatted_address"],
     });
 
-    autocomplete.addListener("place_changed", () => {
+    const listener = autocomplete.addListener("place_changed", () => {
       const place = autocomplete.getPlace();
       if (place.formatted_address) {
-        onChange(place.formatted_address);
+        onChangeRef.current(place.formatted_address);
       }
     });
 
-    // Google injects this dropdown outside the normal component tree.
-    const styleInterval = setInterval(() => {
-      const container = document.querySelector(".pac-container");
-      if (container) {
-        container.style.backgroundColor = "#F5EBDD";
-        container.style.border = "1px solid rgba(107, 66, 38, 0.3)";
-        container.style.color = "#3B2314";
-
-        document.querySelectorAll(".pac-item").forEach((item) => {
-          item.style.backgroundColor = "#F5EBDD";
-          item.style.color = "#3B2314";
-        });
-      }
-    }, 300);
-
-    return () => clearInterval(styleInterval);
+    return () => listener.remove();
   }, [scriptLoaded]);
 
   return (

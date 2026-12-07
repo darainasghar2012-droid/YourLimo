@@ -1,29 +1,69 @@
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import IntroSplash from "./components/IntroSplash";
 import WhatsAppButton from "./components/WhatsAppButton";
 import MobileTabBar from "./components/MobileTabBar";
-import PageTransition from "./components/PageTransition";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["400", "600"],
+  display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
+const siteUrl = "https://yourlimo.ca";
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "YourLimo",
+  url: siteUrl,
+  telephone: "+1-416-454-5125",
+  email: "info@YourLimo.ca",
+  description:
+    "Luxury chauffeur transportation serving Niagara Falls and selected destinations across Ontario.",
+  areaServed: [
+    "Niagara Falls, Ontario",
+    "St. Catharines, Ontario",
+    "Toronto, Ontario",
+    "GTA, Ontario",
+    "Hamilton, Ontario",
+  ],
+};
+
 export const metadata = {
-  title: "YourLimo | Luxury Chauffeur Service",
-  description: "Premium limousine and chauffeur service. Airport transfers, weddings, corporate travel, and hourly rentals.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Niagara Falls Limousine Service | YourLimo",
+    template: "%s | YourLimo",
+  },
+  description:
+    "Book a Niagara Falls limousine service for airport transfers, corporate travel, weddings, and private chauffeur transportation across Niagara and Ontario.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_CA",
+    url: siteUrl,
+    siteName: "YourLimo",
+    title: "Niagara Falls Limousine Service | YourLimo",
+    description:
+      "Private chauffeur transportation for Niagara Falls, airport transfers, business travel, and special occasions.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Niagara Falls Limousine Service | YourLimo",
+    description:
+      "Private chauffeur transportation for Niagara Falls, airport transfers, business travel, and special occasions.",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -33,13 +73,16 @@ export default function RootLayout({ children }) {
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
-<body className="min-h-full flex flex-col bg-black text-white pb-24 lg:pb-0">       <IntroSplash />
-       <Navbar />
-<PageTransition>{children}</PageTransition>
-<Footer />
+      <body className="min-h-full flex flex-col bg-background text-foreground pb-24 lg:pb-0">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+        <Navbar />
+        {children}
+        <Footer />
         <WhatsAppButton />
         <MobileTabBar />
-        <Analytics />
       </body>
     </html>
   );

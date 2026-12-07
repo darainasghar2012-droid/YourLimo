@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import emailjs from "@emailjs/browser";
+import { useState } from "react";
 
 const googleReviewUrl = "https://g.page/r/CVnPe0oPZQrOECE/review";
 
@@ -36,7 +35,7 @@ export default function Testimonials() {
   const [reviewError, setReviewError] = useState(false);
   const [rating, setRating] = useState(0);
 
-  function handleReviewSubmit(event) {
+  async function handleReviewSubmit(event) {
     event.preventDefault();
     if (!rating) {
       setReviewError(true);
@@ -47,8 +46,9 @@ export default function Testimonials() {
     setReviewError(false);
     const formData = new FormData(event.currentTarget);
 
-    emailjs
-      .send(
+    try {
+      const { default: emailjs } = await import("@emailjs/browser");
+      await emailjs.send(
         "service_95rcxko",
         "template_w1x456m",
         {
@@ -63,24 +63,15 @@ export default function Testimonials() {
           message: `Rating: ${rating}/5 stars\n\n${formData.get("review")}`,
         },
         "GTlJY6rGVOkzVuY6-"
-      )
-      .then(() => {
-        setReviewSubmitted(true);
-        setReviewSending(false);
-      })
-      .catch((error) => {
-        console.error("Review submission failed:", error);
-        setReviewError(true);
-        setReviewSending(false);
-      });
+      );
+      setReviewSubmitted(true);
+    } catch (error) {
+      console.error("Review submission failed:", error);
+      setReviewError(true);
+    } finally {
+      setReviewSending(false);
+    }
   }
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % reviews.length);
-    }, 7000);
-    return () => clearInterval(timer);
-  }, []);
 
   return (
     <div className="max-w-5xl mx-auto">
@@ -89,7 +80,8 @@ export default function Testimonials() {
           <button
             key={review.name}
             onClick={() => setActive(i)}
-            className={`text-left border rounded-lg p-5 transition-all duration-300 ${
+            aria-pressed={i === active}
+            className={`luxury-card text-left border rounded-lg p-5 transition-colors duration-300 ${
               i === active
                 ? "border-gold bg-gold/5"
                 : "border-border hover:border-gold/40"
@@ -105,7 +97,7 @@ export default function Testimonials() {
       {/* Featured expanded view */}
       <div className="text-center max-w-2xl mx-auto">
         <p className="text-xl md:text-2xl italic text-gray-200 mb-4 leading-relaxed">
-          "{reviews[active].text}"
+          &ldquo;{reviews[active].text}&rdquo;
         </p>
         <p className="text-gold">{reviews[active].name}</p>
         <p className="text-gray-500 text-sm">{reviews[active].role}</p>
@@ -117,6 +109,9 @@ export default function Testimonials() {
           <button
             key={i}
             onClick={() => setActive(i)}
+            type="button"
+            aria-label={`Show review ${i + 1}`}
+            aria-pressed={i === active}
             className={`h-1.5 rounded-full transition-all duration-300 ${
               i === active ? "w-8 bg-gold" : "w-1.5 bg-gray-700"
             }`}
@@ -171,7 +166,7 @@ export default function Testimonials() {
             </div>
 
             {reviewOpen && (
-              <form onSubmit={handleReviewSubmit} className="mt-6 border border-border bg-background/70 rounded-xl p-6 text-left">
+              <form onSubmit={handleReviewSubmit} className="luxury-form mt-6 border rounded-xl p-6 text-left">
                 <fieldset className="mb-5">
                   <legend className="text-sm font-semibold mb-2">Your rating</legend>
                   <div className="flex gap-2" aria-label="Choose a rating from 1 to 5 stars">
@@ -219,7 +214,7 @@ export default function Testimonials() {
                 />
 
                 {reviewError && (
-                  <p className="text-red-800 text-sm mb-4" role="alert">
+                  <p className="text-warm-taupe text-sm mb-4 border-l-2 border-gold pl-3" role="alert">
                     {rating ? "We couldn't send your review. Please try again." : "Please select a star rating."}
                   </p>
                 )}

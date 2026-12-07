@@ -3,7 +3,9 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import BookingModal from "./BookingModal";
+import dynamic from "next/dynamic";
+
+const BookingModal = dynamic(() => import("./BookingModal"), { ssr: false });
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,11 +13,19 @@ export default function Navbar() {
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
+    let frame = 0;
     function handleScroll() {
-      setScrolled(window.scrollY > 50);
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 50);
+        frame = 0;
+      });
     }
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   const links = [
@@ -29,11 +39,11 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#3B2314]/95 backdrop-blur-md border-b border-[#8B5E3C] shadow-lg"
-          : "bg-[#3B2314]/85 backdrop-blur-sm border-b border-transparent"
+          ? "bg-brand-dark/95 backdrop-blur-md border-b border-border shadow-lg"
+          : "bg-brand-dark/85 backdrop-blur-sm border-b border-transparent"
       }`}
     >
-      <nav className="flex items-center justify-between px-6 py-2 max-w-7xl mx-auto text-[#FAF3E8]">
+      <nav className="flex items-center justify-between px-6 py-2 max-w-7xl mx-auto text-brand-cream">
         <Link href="/" aria-label="YourLimo home" className="flex items-center">
           <Image
             src="/your-limo-logo.png"
@@ -41,17 +51,17 @@ export default function Navbar() {
             width={220}
             height={128}
             priority
-            className="h-12 w-24 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.45)] sm:h-24 sm:w-44"
+            className="h-12 w-24 object-contain sm:h-24 sm:w-44"
           />
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex gap-8 text-sm uppercase tracking-widest text-[#F5EBDD]">
+        <div className="hidden md:flex gap-8 text-sm uppercase tracking-widest text-brand-light">
           {links.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="hover:text-[#C9A27A] transition-colors duration-300"
+              className="hover:text-brand-gold transition-colors duration-300"
             >
               {link.name}
             </Link>
@@ -62,13 +72,14 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-4">
           <a
             href="tel:+14164545125"
-            className="text-sm text-[#F5EBDD] hover:text-[#C9A27A] transition-colors duration-300"
+            className="text-sm text-brand-light hover:text-brand-gold transition-colors duration-300"
           >
             +1 (416) 454-5125
           </a>
          <button
+            type="button"
             onClick={() => setModalOpen(true)}
-            className="shine-button border border-[#C9A27A] bg-[#C9A27A] text-[#3B2314] px-5 py-2 rounded-full uppercase tracking-widest text-xs hover:bg-[#E2C8A8] hover:text-[#3B2314] transition-all duration-300"
+            className="border border-brand-gold bg-brand-gold text-brand-dark px-5 py-2 rounded-full uppercase tracking-widest text-xs hover:bg-warm-surface transition-colors"
           >
             Book Now
           </button>
@@ -76,7 +87,10 @@ export default function Navbar() {
 
         {/* Mobile menu button */}
         <button
-          className="md:hidden text-[#C9A27A] text-2xl"
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          className="md:hidden text-brand-gold text-2xl"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? "✕" : "☰"}
@@ -85,12 +99,12 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden flex flex-col items-center gap-6 py-6 bg-[#3B2314] border-t border-[#8B5E3C]">
+        <div className="md:hidden flex flex-col items-center gap-6 py-6 bg-brand-dark border-t border-border">
           {links.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm uppercase tracking-widest text-[#F5EBDD] hover:text-[#C9A27A]"
+              className="text-sm uppercase tracking-widest text-brand-light hover:text-brand-gold"
               onClick={() => setMenuOpen(false)}
             >
               {link.name}
@@ -98,16 +112,17 @@ export default function Navbar() {
           ))}
           <a
             href="tel:+14164545125"
-            className="text-sm text-[#F5EBDD] hover:text-[#C9A27A]"
+            className="text-sm text-brand-light hover:text-brand-gold"
           >
             +1 (416) 454-5125
           </a>
           <button
+            type="button"
             onClick={() => {
               setModalOpen(true);
               setMenuOpen(false);
             }}
-            className="border border-[#C9A27A] bg-[#C9A27A] text-[#3B2314] px-6 py-2 rounded-full uppercase tracking-widest text-xs hover:bg-[#E2C8A8] hover:text-[#3B2314] transition-all duration-300"
+            className="border border-brand-gold bg-brand-gold text-brand-dark px-6 py-2 rounded-full uppercase tracking-widest text-xs hover:bg-warm-surface transition-colors"
           >
             Book Now
           </button>

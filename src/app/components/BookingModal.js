@@ -135,8 +135,8 @@ export default function BookingModal({ onClose }) {
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm px-4 py-8 overflow-y-auto">
-      <div className="bg-black border border-gold/30 rounded-xl w-full max-w-2xl max-h-[85vh] overflow-y-auto p-8 relative my-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-soft-black/80 backdrop-blur-sm px-4 py-8 overflow-y-auto">
+    <div className="luxury-form border rounded-xl w-full max-w-2xl max-h-[85vh] overflow-y-auto p-8 relative my-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-gray-400 hover:text-gold text-xl"
@@ -171,13 +171,13 @@ export default function BookingModal({ onClose }) {
             </div>
             <h3 className="text-2xl text-gold-light mb-2">Request Received</h3>
             <p className="text-gray-400 mb-6">
-              We'll be in touch shortly with your custom quote.
+              We&apos;ll be in touch shortly with your custom quote.
             </p>
             <a
               href="https://wa.me/14164545125?text=Hi!%20I%20just%20submitted%20a%20booking%20request%20on%20the%20website."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-[#25D366] text-white px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:opacity-90 transition-all duration-300 mb-3"
+              className="inline-block bg-gold text-black px-6 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold-light transition-colors mb-3"
             >
               Also Send via WhatsApp
             </a>
@@ -210,12 +210,12 @@ export default function BookingModal({ onClose }) {
                   >
                     {v.tag}
                   </p>
-                  <p className={vehicle?.name === v.name ? "text-[#FAF3E8]" : "text-white"}>
+                  <p className={vehicle?.name === v.name ? "text-brand-cream" : "text-white"}>
                     {v.name}
                   </p>
                   <p
                     className={`text-xs ${
-                      vehicle?.name === v.name ? "text-[#EADBC6]" : "text-gray-500"
+                      vehicle?.name === v.name ? "text-card" : "text-gray-500"
                     }`}
                   >
                     {v.passengers} passengers
@@ -226,7 +226,7 @@ export default function BookingModal({ onClose }) {
             <button
               disabled={!vehicle}
               onClick={() => setStep(2)}
-              className="w-full border border-gold text-gold px-8 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold hover:text-black transition-all duration-300 disabled:opacity-30"
+              className="w-full border border-gold bg-gold text-black px-8 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold-light transition-colors disabled:opacity-30"
             >
               Continue
             </button>
@@ -298,7 +298,7 @@ export default function BookingModal({ onClose }) {
                   calculateDistance();
                   setStep(3);
                 }}
-                className="flex-1 border border-gold text-gold px-8 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold hover:text-black transition-all duration-300 disabled:opacity-30"
+                className="flex-1 border border-gold bg-gold text-black px-8 py-3 rounded-full uppercase tracking-widest text-sm hover:bg-gold-light transition-colors disabled:opacity-30"
               >
                 Continue
               </button>
