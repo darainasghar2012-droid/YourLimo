@@ -64,7 +64,7 @@ export default function HomeBookingWidget() {
               required
             />
           </label>
-          <label className="block text-sm text-gray-300">
+          <label className="col-span-2 sm:col-span-1 block min-w-0 text-sm text-gray-300">
             Pickup date
             <input
               type="date"
@@ -74,17 +74,17 @@ export default function HomeBookingWidget() {
                 updateTrip("date", event.target.value);
               }}
               required
-              className="mt-1 w-full min-w-0 bg-card border border-border rounded-md px-2.5 sm:px-4 py-2.5 focus:border-gold outline-none"
+              className="mt-1 box-border block w-full min-w-0 max-w-full bg-card border border-border rounded-md px-2.5 sm:px-4 py-2.5 focus:border-gold outline-none"
             />
           </label>
-          <label className="block text-sm text-gray-300">
+          <label className="col-span-2 sm:col-span-1 block min-w-0 text-sm text-gray-300">
             Pickup time
             <input
               type="time"
               value={trip.time}
               onChange={(event) => updateTrip("time", event.target.value)}
               required
-              className="mt-1 w-full min-w-0 bg-card border border-border rounded-md px-2.5 sm:px-4 py-2.5 focus:border-gold outline-none"
+              className="mt-1 box-border block w-full min-w-0 max-w-full bg-card border border-border rounded-md px-2.5 sm:px-4 py-2.5 focus:border-gold outline-none"
             />
           </label>
         </div>
