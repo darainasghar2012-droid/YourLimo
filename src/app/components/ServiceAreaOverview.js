@@ -60,7 +60,7 @@ export default function ServiceAreaOverview({ compact = false }) {
           </div>
 
           <div className="luxury-panel lg:col-span-2 border rounded-xl p-6 md:p-8">
-            <h3 className="text-2xl text-gold-light mb-3">Cities we serve</h3>
+            <h3 className="text-2xl text-gold-light mb-3">Cities We Serve</h3>
             <p className="text-gray-300 text-sm mb-5">
               Service is arranged by request; ask us to confirm your pickup and
               destination.

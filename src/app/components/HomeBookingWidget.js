@@ -38,7 +38,7 @@ export default function HomeBookingWidget() {
         <p className="text-gold uppercase tracking-[0.2em] text-[10px] sm:text-xs mb-1">
           Niagara Falls Limousine Service
         </p>
-        <h1 className="text-2xl sm:text-3xl md:text-4xl mb-1">Book your ride</h1>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl mb-1">Book Your Ride</h1>
         <p className="text-gray-300 text-xs sm:text-sm mb-4">
           Enter your route and pickup time to choose a vehicle.
         </p>

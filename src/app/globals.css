@@ -87,6 +87,81 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
+.page-transition-enter {
+  animation: page-enter 240ms ease-out both;
+}
+
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--soft-black);
+  color: var(--brand-cream);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 380ms ease, transform 480ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.brand-intro-name {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6vw, 3rem);
+  letter-spacing: 0.12em;
+  text-align: center;
+  animation: brand-name-enter 650ms ease-out both;
+}
+
+.brand-intro-leaving {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.mobile-menu-enter {
+  transform-origin: top;
+  animation: menu-drop 220ms ease-out both;
+}
+
+.booking-overlay-enter {
+  animation: overlay-enter 180ms ease-out both;
+}
+
+.booking-panel-enter {
+  animation: panel-enter 220ms ease-out both;
+}
+
+.booking-step-enter {
+  animation: step-enter 200ms ease-out both;
+}
+
+.vehicle-option {
+  transform: translateY(0);
+}
+
+.vehicle-option:hover {
+  transform: translateY(-2px);
+}
+
+.vehicle-option-selected {
+  animation: vehicle-selected 220ms ease-out both;
+}
+
+button:not(:disabled) {
+  transition:
+    transform 140ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
 .hero-image-fade {
   background:
     radial-gradient(ellipse at center, rgba(232, 185, 111, 0.13) 0%, rgba(23, 21, 21, 0) 70%),
@@ -213,6 +288,74 @@ h1, h2, h3, h4 {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brand-name-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    letter-spacing: 0.2em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.12em;
+  }
+}
+
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes overlay-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vehicle-selected {
+  from { transform: scale(0.985); }
+  to { transform: scale(1); }
+}
+
 /* Google Places Autocomplete dropdown styling */
 .pac-container {
   background-color: var(--card) !important;

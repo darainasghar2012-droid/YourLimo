@@ -208,7 +208,7 @@ export default function Testimonials() {
           <div className="mx-auto max-w-xl">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-center sm:text-left">
-                <h3 className="text-xl text-foreground">Share your experience</h3>
+                <h3 className="text-xl text-foreground">Share Your Experience</h3>
                 <p className="text-gray-300 text-sm">Your review will appear on the website after you submit it.</p>
               </div>
               <div className="flex flex-col sm:flex-row items-center gap-3">

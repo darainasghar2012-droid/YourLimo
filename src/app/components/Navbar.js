@@ -91,6 +91,7 @@ export default function Navbar() {
           type="button"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation-menu"
           className="md:hidden text-brand-gold text-2xl"
           onClick={() => setMenuOpen(!menuOpen)}
         >
@@ -100,7 +101,10 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden flex flex-col items-center gap-6 py-6 bg-brand-dark border-t border-border">
+        <div
+          id="mobile-navigation-menu"
+          className="mobile-menu-enter md:hidden flex flex-col items-center gap-6 py-6 bg-brand-dark border-t border-border"
+        >
           {links.map((link) => (
             <Link
               key={link.name}

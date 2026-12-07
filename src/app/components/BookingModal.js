@@ -143,8 +143,8 @@ export default function BookingModal({ onClose, initialDetails = null }) {
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-soft-black/80 backdrop-blur-sm px-4 py-8 overflow-y-auto">
-    <div className="luxury-form border rounded-xl w-full max-w-2xl max-h-[85vh] overflow-y-auto p-8 relative my-auto">
+    <div className="booking-overlay-enter fixed inset-0 z-[100] flex items-center justify-center bg-soft-black/80 backdrop-blur-sm px-4 py-8 overflow-y-auto">
+    <div className="booking-panel-enter luxury-form border rounded-xl w-full max-w-2xl max-h-[85vh] overflow-y-auto p-8 relative my-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-gray-400 hover:text-gold text-xl"
@@ -173,7 +173,7 @@ export default function BookingModal({ onClose, initialDetails = null }) {
         )}
 
         {done ? (
-          <div className="text-center py-10">
+          <div key="complete" className="booking-step-enter text-center py-10">
             <div className="w-16 h-16 rounded-full bg-gold/10 text-gold text-3xl flex items-center justify-center mx-auto mb-4">
               ✓
             </div>
@@ -198,16 +198,17 @@ export default function BookingModal({ onClose, initialDetails = null }) {
             </button>
           </div>
         ) : step === 1 ? (
-          <div>
+          <div key="vehicle-selection" className="booking-step-enter">
             <h3 className="text-2xl mb-6 text-center">Choose Your Vehicle</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
               {vehicles.map((v) => (
                 <button
                   key={v.name}
                   onClick={() => setVehicle(v)}
-                  className={`text-left border rounded-lg p-4 transition-all duration-300 ${
+                  aria-pressed={vehicle?.name === v.name}
+                  className={`vehicle-option text-left border rounded-lg p-4 transition-all duration-300 ${
                     vehicle?.name === v.name
-                      ? "border-gold-dark bg-gold-dark"
+                      ? "vehicle-option-selected border-gold-dark bg-gold-dark"
                       : "border-border hover:border-gold/50"
                   }`}
                 >
@@ -240,7 +241,7 @@ export default function BookingModal({ onClose, initialDetails = null }) {
             </button>
           </div>
         ) : step === 2 ? (
-          <div>
+          <div key="trip-details" className="booking-step-enter">
           <h3 className="text-2xl mb-6 text-center">Trip Details</h3>
           <div className="flex flex-col gap-4 mb-6">
             {initialDetails ? (
@@ -324,7 +325,7 @@ export default function BookingModal({ onClose, initialDetails = null }) {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
+          <form key="contact-details" className="booking-step-enter" onSubmit={handleSubmit}>
             <h3 className="text-2xl mb-6 text-center">Your Contact Info</h3>
             <div className="flex flex-col gap-4 mb-6">
               <input
