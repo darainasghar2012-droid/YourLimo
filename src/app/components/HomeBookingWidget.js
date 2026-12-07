@@ -64,7 +64,7 @@ export default function HomeBookingWidget() {
               required
             />
           </label>
-          <label className="col-span-2 sm:col-span-1 block min-w-0 text-sm text-gray-300">
+          <label className="col-span-2 block min-w-0 text-sm text-gray-300">
             Pickup date
             <input
               type="date"
@@ -77,7 +77,7 @@ export default function HomeBookingWidget() {
               className="mt-1 box-border block w-full min-w-0 max-w-full bg-card border border-border rounded-md px-2.5 sm:px-4 py-2.5 focus:border-gold outline-none"
             />
           </label>
-          <label className="col-span-2 sm:col-span-1 block min-w-0 text-sm text-gray-300">
+          <label className="col-span-2 block min-w-0 text-sm text-gray-300">
             Pickup time
             <input
               type="time"
