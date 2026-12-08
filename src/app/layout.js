@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import MobileTabBar from "./components/MobileTabBar";
 import BrandIntro from "./components/BrandIntro";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const siteUrl = "https://yourlimo.ca";
 const localBusinessSchema = {
@@ -79,6 +80,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <WhatsAppButton />
         <MobileTabBar />
+        <SpeedInsights />
       </body>
     </html>
   );

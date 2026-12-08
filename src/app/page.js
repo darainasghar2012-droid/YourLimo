@@ -1,5 +1,6 @@
 import Image from "next/image";
 import HomeBookingWidget from "./components/HomeBookingWidget";
+import FleetShowcase from "./components/FleetShowcase";
 import ServiceAreaOverview from "./components/ServiceAreaOverview";
 import Testimonials from "./components/Testimonials";
 
@@ -26,6 +27,21 @@ export default function Home() {
         <div className="hero-image-fade absolute inset-0" />
         <div className="relative z-10 w-full max-w-xl">
           <HomeBookingWidget />
+        </div>
+      </section>
+
+      <section id="fleet" className="px-6 py-20 md:py-24 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-gold uppercase tracking-[0.2em] text-xs mb-3">
+              Travel in comfort
+            </p>
+            <h2 className="text-3xl md:text-4xl mb-4">Explore Our Fleet</h2>
+            <p className="text-gray-300 max-w-2xl mx-auto">
+              Choose from premium SUVs and executive sedans for your next ride.
+            </p>
+          </div>
+          <FleetShowcase />
         </div>
       </section>
 

@@ -73,15 +73,20 @@ export default function AddressInput({ id, placeholder, value, onChange, require
       });
   }
 
+  function handleChange(event) {
+    onChangeRef.current(event.currentTarget.value);
+  }
+
   return (
     <span className="block">
       <input
         ref={inputRef}
         id={id}
         type="text"
+        autoComplete="street-address"
         placeholder={placeholder}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={handleChange}
         onFocus={loadSuggestions}
         required={required}
         className="mt-1 box-border block w-full min-w-0 max-w-full bg-card border border-border rounded-md px-4 py-3 focus:border-gold outline-none"

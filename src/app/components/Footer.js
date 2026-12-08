@@ -39,6 +39,7 @@ export default function Footer() {
       <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-6 mt-8 text-sm text-gray-300">
         <Link href="/services">Services</Link>
         <Link href="/fleet">Fleet</Link>
+        <Link href="/faq">FAQ</Link>
         <Link href="/service-areas">Service Areas</Link>
         <Link href="/about">About</Link>
         <Link href="/contact">Contact and booking</Link>

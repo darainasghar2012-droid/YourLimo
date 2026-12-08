@@ -30,6 +30,7 @@ export default function BrandIntro() {
     <div
       className={`brand-intro${leaving ? " brand-intro-leaving" : ""}`}
       aria-hidden="true"
+      style={{ pointerEvents: "none" }}
     >
       <span className="brand-intro-name">Niagara Black Limo</span>
     </div>

@@ -18,6 +18,11 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${siteUrl}/faq`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${siteUrl}/service-areas`,
       changeFrequency: "monthly",
       priority: 0.7,

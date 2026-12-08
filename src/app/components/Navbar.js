@@ -31,6 +31,7 @@ export default function Navbar() {
   const links = [
     { name: "Services", href: "/services" },
     { name: "Fleet", href: "/fleet" },
+    { name: "FAQ", href: "/faq" },
     { name: "Service Areas", href: "/service-areas" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
