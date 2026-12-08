@@ -3,6 +3,8 @@ import HomeBookingWidget from "./components/HomeBookingWidget";
 import FleetShowcase from "./components/FleetShowcase";
 import ServiceAreaOverview from "./components/ServiceAreaOverview";
 import Testimonials from "./components/Testimonials";
+import FAQList from "./components/FAQList";
+import Link from "next/link";
 
 export const metadata = {
   title: "Niagara Falls Limousine Service & Private Chauffeur",
@@ -48,6 +50,31 @@ export default function Home() {
       <div className="luxury-panel border-y">
         <ServiceAreaOverview compact />
       </div>
+
+      <section id="faq" className="px-6 py-20 md:py-24 bg-background">
+        <div className="max-w-3xl mx-auto">
+          <header className="text-center mb-12">
+            <p className="text-gold uppercase tracking-[0.2em] text-xs mb-3">
+              Need a hand?
+            </p>
+            <h2 className="text-3xl md:text-4xl mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-gray-300">
+              Quick answers to common questions about booking and our services.
+            </p>
+          </header>
+          <FAQList limit={4} />
+          <div className="text-center mt-8">
+            <Link
+              href="/faq"
+              className="inline-block border border-gold text-gold px-6 py-3 rounded-full uppercase tracking-widest text-xs hover:bg-gold hover:text-black transition-colors"
+            >
+              View all FAQs
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section id="reviews" className="px-6 py-20 md:py-24 bg-background text-center">
         <div className="max-w-5xl mx-auto">

@@ -5,8 +5,20 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import MobileTabBar from "./components/MobileTabBar";
 import BrandIntro from "./components/BrandIntro";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 
 const siteUrl = "https://yourlimo.ca";
+const displayFont = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-brand-display",
+});
+const bodyFont = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-brand-sans",
+});
+
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LimousineService",
@@ -35,6 +47,9 @@ export const metadata = {
     "Book a Niagara Falls limousine service for airport transfers, corporate travel, weddings, and private chauffeur transportation across Niagara and Ontario.",
   alternates: {
     canonical: "/",
+  },
+  icons: {
+    icon: "/favicon-n-crest.ico",
   },
   openGraph: {
     type: "website",
@@ -69,7 +84,7 @@ export default function RootLayout({ children }) {
       className="h-full antialiased"
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground pb-24 lg:pb-0">
+      <body className={`min-h-full flex flex-col bg-background text-foreground pb-24 lg:pb-0 ${displayFont.variable} ${bodyFont.variable}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
